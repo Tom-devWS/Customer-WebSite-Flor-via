@@ -1,0 +1,23 @@
+{
+  "name": "paysagiste-v7",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync",
+    "start": "node apercu.js --no-open"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.9",
+    "@sveltejs/kit": "2.11.1",
+    "@sveltejs/vite-plugin-svelte": "3.1.2",
+    "svelte": "4.2.20",
+    "vite": "5.4.21"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

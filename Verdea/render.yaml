@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: jardin-valais
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: jardin-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: SITE_ORIGIN
+        sync: false
+      - key: ADMIN_SETUP_CODE
+        generateValue: true
+      - key: MAIL_MODE
+        value: test
+      - key: TEST_TO
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
