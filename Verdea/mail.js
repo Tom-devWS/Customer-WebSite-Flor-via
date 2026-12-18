@@ -10,8 +10,23 @@ export const configured=Boolean(env.RESEND_API_KEY && emailPattern.test(env.MAIL
 export const simulation=!publicOrigin && !env.RESEND_API_KEY && !env.PORT && env.NODE_ENV!=='production';
 if(publicOrigin){
   const url=new URL(publicOrigin);
-  if(url.protocol!=='https:' || url.origin!==publicOrigin || !env.LM_DATA || !configured)
-    throw Error('Configuration publique incomplète. Vérifiez SITE_ORIGIN, LM_DATA et les paramètres e-mail.');
+  if (url.protocol !== 'https:')
+    throw Error('SITE_ORIGIN : HTTPS obligatoire');
+
+  if (url.origin !== publicOrigin)
+    throw Error('SITE_ORIGIN : format incorrect');
+
+  if (!env.LM_DATA)
+    throw Error('LM_DATA manquant');
+
+  if (!env.RESEND_API_KEY)
+    throw Error('RESEND_API_KEY manquante');
+
+  if (!emailPattern.test(env.MAIL_FROM || ''))
+    throw Error('MAIL_FROM invalide');
+
+  if (!emailPattern.test(recipient || ''))
+    throw Error('Destinataire invalide : verifier MAIL_MODE et TEST_TO');
 }
 export async function deliver(to,subject,text){
   if(simulation){
